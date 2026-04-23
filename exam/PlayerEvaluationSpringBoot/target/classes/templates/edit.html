@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Player (Spring Boot)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fcfcfc; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { text-align: center; color: #DBA13B; margin-bottom: 30px; font-size: 32px; font-weight: bold; }
+        
+        .form-container { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
+        .form-group { width: 48%; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #888; font-weight: 500; }
+        input[type="text"], select { 
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; 
+            font-size: 14px; color: #333; outline: none;
+        }
+        
+        .btn-container { width: 100%; text-align: right; margin-bottom: 20px; }
+        button { 
+            background-color: #D36C59; color: white; border: none; padding: 10px 40px; 
+            border-radius: 4px; cursor: pointer; font-size: 16px; transition: background-color 0.3s;
+        }
+        button:hover { background-color: #c05c49; }
+        .cancel-btn { background-color: #999; margin-right: 10px; text-decoration: none; color: white; padding: 10px 20px; border-radius: 4px; }
+        
+        .error { color: red; margin-bottom: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Edit Player Information</h1>
+
+    <div th:if="${error != null}" class="error" th:text="${error}"></div>
+
+    <form th:action="@{/update}" method="post">
+        <input type="hidden" name="piId" th:value="${player.playerIndexId}">
+        <input type="hidden" name="playerId" th:value="${player.playerId}">
+        
+        <div class="form-container">
+            <div class="form-group">
+                <label>Player name</label>
+                <input type="text" name="name" th:value="${player.playerName}" required>
+            </div>
+            <div class="form-group">
+                <label>Player age</label>
+                <input type="text" name="age" th:value="${player.playerAge}" required>
+            </div>
+            <div class="form-group">
+                <label>Index name</label>
+                <select name="indexId" required>
+                    <option th:each="idx : ${indexers}" th:value="${idx.indexId}" th:text="${idx.name}" th:selected="${idx.indexId == player.indexId}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Value</label>
+                <input type="text" name="valueStr" th:value="${player.value % 1 == 0 ? #numbers.formatInteger(player.value, 1) : player.value}" required>
+            </div>
+        </div>
+        <div class="btn-container">
+            <a th:href="@{/}" class="cancel-btn">Cancel</a>
+            <button type="submit">Update</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

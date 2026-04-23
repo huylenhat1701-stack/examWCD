@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Player Evaluation System (Spring Boot)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fcfcfc; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { text-align: center; color: #DBA13B; margin-bottom: 30px; font-size: 32px; font-weight: bold; }
+        
+        .form-container { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
+        .form-group { width: 48%; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #888; font-weight: 500; }
+        input[type="text"], input[type="number"], select { 
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; 
+            font-size: 14px; color: #333; outline: none;
+        }
+        input::placeholder { color: #ccc; }
+        
+        .btn-container { width: 100%; text-align: right; margin-bottom: 20px; }
+        button { 
+            background-color: #D36C59; color: white; border: none; padding: 10px 40px; 
+            border-radius: 4px; cursor: pointer; font-size: 16px; transition: background-color 0.3s;
+        }
+        button:hover { background-color: #c05c49; }
+        
+        .error { color: red; margin-bottom: 15px; text-align: center; }
+        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
+        th { background-color: #D36C59; color: white; padding: 15px; text-align: left; font-weight: 500; font-size: 15px;}
+        td { padding: 15px; border-bottom: 1px solid #eee; color: #444; }
+        tr:last-child td { border-bottom: none; }
+        
+        .actions a { margin-right: 15px; text-decoration: none; font-size: 18px; }
+        .edit-btn { color: #5B8DEF; }
+        .delete-btn { color: #5B8DEF; }
+        .actions a:hover { opacity: 0.8; }
+        
+        .footer { background-color: #D36C59; color: white; padding: 15px; border-radius: 4px; font-weight: bold; font-size: 14px;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Player Information</h1>
+
+    <div th:if="${error != null}" class="error" th:text="${error}"></div>
+
+    <form th:action="@{/add}" method="post">
+        <div class="form-container">
+            <div class="form-group">
+                <label>Player name</label>
+                <input type="text" name="name" placeholder="Player name" required>
+            </div>
+            <div class="form-group">
+                <label>Player age</label>
+                <input type="text" name="age" placeholder="Player age" required>
+            </div>
+            <div class="form-group">
+                <label>Index name</label>
+                <select name="indexId" required>
+                    <option value="">Index name</option>
+                    <option th:each="idx : ${indexers}" th:value="${idx.indexId}" th:text="${idx.name}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Value</label>
+                <input type="text" name="valueStr" placeholder="value" required>
+            </div>
+        </div>
+        <div class="btn-container">
+            <button type="submit">Add</button>
+        </div>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Player name</th>
+                <th>Player age</th>
+                <th>Index name</th>
+                <th>Value</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p, status : ${players}">
+                <td th:text="${status.count}">1</td>
+                <td th:text="${p.playerName}">Name</td>
+                <td th:text="${p.playerAge}">20</td>
+                <td th:text="${p.indexName}">Speed</td>
+                <td th:text="${p.value % 1 == 0 ? #numbers.formatInteger(p.value, 1) : p.value}">90</td>
+                <td class="actions">
+                    <a th:href="@{/edit(id=${p.playerIndexId})}" class="edit-btn" title="Edit"><i class="far fa-edit"></i></a>
+                    <a th:href="@{/delete(id=${p.playerIndexId})}" class="delete-btn" title="Delete" onclick="return confirm('Are you sure?')"><i class="far fa-trash-alt"></i></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        Số 8, Tôn Thất Thuyết, Cầu giấy, Hà Nội
+    </div>
+</div>
+
+</body>
+</html>
